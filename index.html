@@ -208,7 +208,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <style>
 .books{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
 .books .how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
-.bk-pin{position:sticky;top:0;height:100vh;min-height:760px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:96px 0 48px}
+.bk-pin{position:sticky;top:0;height:100vh;min-height:760px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:96px 0 120px}
 .books-head{display:grid;gap:24px;margin-bottom:56px;width:100%}
 .books-head .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--navy)}
 .strip{display:flex;gap:var(--gap);padding:0 var(--pad) 0 max(var(--pad),calc((100vw - var(--max))/2));will-change:transform;width:max-content}
@@ -241,7 +241,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* продолжение зафиксированного градиента с блоков выше */
 .count,.hs{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
 .count .how-bg,.hs .how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
-.count{padding:40px 0}
+.count{padding:0 0 40px}
 .count .wrap,.hs .wrap{position:relative}
 .hs{padding:64px 0 calc(120px + var(--sheet));margin-bottom:calc(var(--sheet)*-1)}
 .hs-head{display:grid;grid-template-columns:555px 1fr;column-gap:135px;margin-bottom:40px}
