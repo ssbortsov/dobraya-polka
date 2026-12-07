@@ -353,14 +353,14 @@ form{display:grid;gap:16px}
 </section></div>
 
 <style>
-.final{position:relative;margin-top:calc(var(--r)*-1);padding:calc(160px + var(--r)) 0 160px;color:#fff;text-align:center;background:var(--blue);overflow:hidden}
+.final{position:relative;margin-top:calc(var(--r)*-1);padding:calc(160px + var(--r)) 0 calc(160px + var(--sheet));color:#fff;text-align:center;background:var(--blue);overflow:hidden}
 .fin-ray{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .fin-ray g.mv{will-change:transform}
 .final .wrap{position:relative;z-index:1}
 .final .wrap{display:grid;gap:32px;justify-items:center}
 .final p{max-width:900px;opacity:.9}
 .final .slogan{text-wrap:balance}
-@media (max-width:760px){.final{padding:calc(88px + var(--r)) 0 88px}}
+@media (max-width:760px){.final{padding:calc(88px + var(--r)) 0 calc(88px + var(--sheet))}}
 </style>
 <section class="final" data-blue id="final">
   <!-- луч кодом: форма и градиент из макета, размытие 100, слегка следует за курсором -->
@@ -382,7 +382,7 @@ form{display:grid;gap:16px}
 </section>
 
 <style>
-.faq{padding:120px 0;position:relative;z-index:1;background:#fff}
+.faq{padding:120px 0;position:relative;z-index:1;background:#fff;border-radius:var(--sheet);margin-top:calc(var(--sheet)*-1)}
 .faq-head{display:grid;gap:24px;margin-bottom:48px}.faq-head p{opacity:.6}
 .faq-grid{display:grid;grid-template-columns:440px 1fr;column-gap:135px;align-items:start}
 .faq-grid .contact{position:sticky;top:104px} /* плашка едет за скроллом в пределах блока */
