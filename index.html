@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добрая полка — «Просвет»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплая благотворительная акция «Просвета», бенто-язык основного лендинга
+   IDEA: голубое полотно, белые листы и плашки, которые ложатся стопкой
+   PICTURE: фото в фигуре блика, обложки книг, фото уголка
+   COLOUR and TYPE: #29C2FF, #000126, #5EF48A; Inter по текстовым стилям макета
+   LAYOUT: 12 колонок, поля 40, гаттер 20, контент 1360 */
+:root{color-scheme:light;--blue:#29c2ff;--navy:#000126;--green:#5ef48a;--grey:#f4f5f8;--line:#c9ccd6;--pad:40px;--gap:20px;--max:1360px;--r:24px;--sheet:40px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--blue);color:var(--navy);font:400 20px/28px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.slogan{font-weight:700;font-size:clamp(44px,6.7vw,96px);line-height:1.04;letter-spacing:-.04em;text-transform:uppercase}
+.h2{font-weight:700;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.tile{font-weight:700;font-size:clamp(30px,3.4vw,48px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.h5{font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.01em}
+.bm{font-size:20px;line-height:28px}.sb{font-weight:600}
+.sheet{background:#fff;border-radius:var(--sheet)}
+/* инерционный скролл (Lenis) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:760px){:root{--pad:16px;--sheet:28px;--r:20px}body,.bm{font-size:17px;line-height:25px}}
+</style>
+</head>
+<body>
+
+<style>
+/* «рентген»: элементы шапки инвертируют то, что под ними */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:72px;color:#fff;mix-blend-mode:difference}
+.hdr.menu,.hdr.blue{mix-blend-mode:normal}
+.hdr.blue{color:#fff}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:grid;gap:4px;width:114px;color:inherit;text-decoration:none}
+.logo svg{width:114px;height:18px;display:block}
+.logo .tag{font:500 8px/10px Inter,sans-serif;letter-spacing:.01em}
+.nav{display:flex;gap:40px;font:500 16px/24px Inter,sans-serif}
+.nav a{text-decoration:none;padding:10px 0}.nav a:hover{opacity:.7}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+@media (max-width:900px){.burger{display:block}.nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:#fff;color:var(--navy);box-shadow:0 12px 32px rgba(0,1,38,.12);display:none}.nav.open{display:flex}.nav a{padding:12px 0;font-size:18px}.hdr.menu{background:#fff;color:var(--navy)}}
+</style>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Просвет — пространство знаний и открытий"><svg viewBox="0 0 115 18" fill="currentColor" aria-hidden="true"><path d="M0.224609 0.366211H13.2704V13.1382H10.2238V2.84945H3.27984V13.1382H0.233337L0.224609 0.366211Z"/><path d="M99.8325 6.78204V7.58421H87.6447C87.761 8.88279 88.1789 9.78727 88.8985 10.2976C89.6182 10.808 90.8139 11.0632 92.4857 11.0632C95.0584 11.0632 96.4756 10.4714 96.7372 9.28795H99.611C99.4622 10.6667 98.774 11.7131 97.5463 12.4269C96.3186 13.1407 94.6155 13.4976 92.4368 13.4976C89.7827 13.4976 87.8331 12.946 86.5879 11.8427C85.3428 10.7394 84.7191 9.0223 84.7168 6.69136C84.7168 4.38948 85.3266 2.69911 86.5461 1.62024C87.7656 0.541383 89.6943 0.00195312 92.3322 0.00195312C94.9701 0.00195312 96.8784 0.529178 98.0572 1.58362C99.2361 2.63807 99.8278 4.37088 99.8325 6.78204ZM87.6935 5.27361H96.7372C96.6709 4.26915 96.2936 3.54778 95.6054 3.10949C94.9171 2.67121 93.8278 2.45206 92.3374 2.45206C90.8482 2.45206 89.7437 2.66713 89.0241 3.09728C88.3045 3.52743 87.8609 4.2552 87.6935 5.28059V5.27361Z"/><path d="M109.44 13.1382H106.394V2.84945H101.553V0.366211H114.33V2.84771H109.447L109.44 13.1382Z"/><path d="M54.7637 3.46852C55.4927 2.82911 56.7413 2.50882 58.5095 2.50766C60.2778 2.50649 61.5107 2.82678 62.2083 3.46852C62.6385 3.88148 62.9385 4.41127 63.0715 4.99264H66.1807C65.9308 3.55687 65.3495 2.44081 64.4369 1.64445C63.1755 0.549316 61.1991 0.00174555 58.5078 0.00174555C55.7734 0.00174555 53.7756 0.541176 52.5142 1.62004C52.0256 2.04008 51.6275 2.55506 51.3441 3.1337L53.6773 6.42085C53.7279 5.05019 54.0871 4.06317 54.7637 3.46852ZM63.1342 8.27282C62.9668 9.05174 62.6553 9.65221 62.1995 10.0742C61.495 10.7055 60.2662 11.0211 58.513 11.0211C56.7599 11.0211 55.5072 10.7055 54.755 10.0742C54.5596 9.89215 54.3926 9.68169 54.2598 9.44992L49.2445 2.37687C49.044 2.10853 48.8154 1.86241 48.5626 1.64271C47.3001 0.547571 45.3237 0 42.6335 0C39.8969 0 37.8984 0.539436 36.6382 1.6183C35.378 2.69716 34.7473 4.4038 34.7461 6.73823C34.7461 9.07267 35.3727 10.784 36.626 11.8721C37.8792 12.9603 39.8817 13.5038 42.6335 13.5026C45.3191 13.5026 47.2954 12.9591 48.5626 11.8721C49.0414 11.4562 49.4336 10.9502 49.7171 10.3829L47.3995 7.10095C47.3472 8.46813 46.9932 9.46213 46.3305 10.0742C45.6237 10.7055 44.3948 11.0211 42.644 11.0211C40.8734 11.0211 39.6202 10.7055 38.8843 10.0742C38.1646 9.40807 37.8042 8.29665 37.8031 6.73998C37.8019 5.1833 38.1664 4.09281 38.8965 3.46852C39.6254 2.82911 40.8746 2.50882 42.644 2.50766C44.4134 2.50649 45.6463 2.82678 46.3427 3.46852C46.5245 3.6589 46.6907 3.86359 46.8397 4.08061L51.8184 11.1258H51.8289C52.0288 11.3961 52.2574 11.644 52.5107 11.8651C53.7651 12.9521 55.7676 13.4956 58.5183 13.4956C61.205 13.4956 63.1813 12.9521 64.4473 11.8651C65.4134 11.0316 66.0093 9.83124 66.2348 8.2641L63.1342 8.27282Z"/><path d="M82.6255 9.45536C82.6255 7.88589 81.7535 6.87621 80.0097 6.42455C80.8095 6.11066 81.3687 5.74212 81.6873 5.31895C82.0058 4.89577 82.1651 4.32553 82.1651 3.60823C82.1651 2.21315 81.4466 1.26508 80.0097 0.764016C79.2284 0.502438 78.2362 0.368164 77.0312 0.368164H69.0234V13.1401H77.0347C80.7677 13.1401 82.6348 11.9322 82.6359 9.51639C82.6255 9.49372 82.6255 9.47454 82.6255 9.45536ZM72.0368 2.79909H76.7312C77.5491 2.79909 78.1438 2.90198 78.5117 3.10426C78.6885 3.19837 78.8345 3.34123 78.9325 3.51588C79.0305 3.69053 79.0763 3.88962 79.0645 4.08954C79.0645 4.56037 78.9006 4.8888 78.5728 5.07481C78.2449 5.26082 77.6881 5.35383 76.9022 5.35383H72.0368V2.79909ZM78.9058 10.3534C78.5024 10.586 77.8427 10.7022 76.9266 10.7022H72.0438V7.66442H76.958C77.8601 7.66442 78.5117 7.79057 78.9128 8.04284C79.3139 8.29512 79.5144 8.70202 79.5144 9.26354C79.5264 9.48395 79.4758 9.70325 79.3684 9.8961C79.261 10.089 79.1012 10.2475 78.9076 10.3534H78.9058Z"/><path d="M30.5705 1.6464C29.3079 0.548941 27.3316 0.000792405 24.6414 0.00195497C22.6209 0.00195497 21.002 0.296667 19.7848 0.886087V0.362933H16.7383V17.8014H19.7848V12.6344C20.9985 13.2227 22.6174 13.5174 24.6414 13.5185C27.3304 13.5185 29.3068 12.9744 30.5705 11.8863C31.8342 10.7981 32.4655 9.08508 32.4643 6.74716C32.4643 4.44528 31.833 2.74503 30.5705 1.6464ZM28.3924 10.05C27.6949 10.715 26.5201 11.0469 24.8681 11.0457C23.2161 11.0446 21.9373 10.7045 21.0316 10.0256C20.1306 9.34317 19.6802 8.3858 19.6802 7.15348V6.22924C19.6802 3.73205 21.449 2.48345 24.9867 2.48345C26.6085 2.48345 27.7553 2.79967 28.4273 3.43211C29.0993 4.06454 29.4347 5.1591 29.4335 6.71577C29.437 8.27128 29.09 9.3827 28.3924 10.05Z"/></svg><span class="tag">Пространство знаний<br>и открытий</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">Об акции</a>
+      <a href="#how">Как сделать подарок</a>
+      <a href="#apply">Для учреждений</a>
+      <a href="#faq">Вопросы и ответы</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:20px 32px;border-radius:100px;font:500 16px/24px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{position:relative;overflow:hidden;isolation:isolate}
+.btn.fill::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green);border-radius:inherit;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.btn.fill:hover::before,.btn.fill:focus-visible::before{transform:scaleX(1)}
+.btn.fill:hover{transform:none}
+.btn.fill.blue::before{background:var(--blue)}
+.btn.fill.blue{transition:color .3s ease .1s}
+.btn.fill.blue:hover,.btn.fill.blue:focus-visible{color:#fff}
+.btn-lg{min-height:80px;min-width:320px;font-size:24px;line-height:32px;font-weight:600}
+.btn-white{background:#fff;color:var(--navy)}.btn-navy{background:var(--navy);color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-line{background:none;color:var(--navy);border-color:var(--navy)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero{position:relative;min-height:max(768px,100svh);background:var(--blue);color:#fff;display:flex;overflow:hidden}
+.hero-ray{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;padding-top:165px;padding-bottom:calc(25px + var(--sheet))}
+.hero{margin-bottom:calc(var(--sheet)*-1)}
+.hero h1{max-width:1015px}
+.hero .give{max-width:462px;margin-top:18px}
+.hero .bottom{margin-top:auto;display:grid;grid-template-columns:785px 1fr 325px;gap:var(--gap);align-items:end;padding-top:48px}
+.hero .cta{grid-column:3;display:flex;flex-direction:column;gap:12px;text-align:center}
+.hero .dates{font-size:16px;line-height:24px;opacity:.7}
+@media (max-width:1100px){.hero .bottom{grid-template-columns:1fr 325px}.hero .cta{grid-column:2}}
+@media (max-width:760px){.hero{min-height:auto;background-position:70% center}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(41,194,255,.95),rgba(41,194,255,.75) 55%,rgba(41,194,255,.2))}.hero .wrap{padding-top:112px;padding-bottom:32px}.hero .bottom{grid-template-columns:1fr;padding-top:220px}.hero .cta{grid-column:1;text-align:left}.hero .cta .btn{width:100%}}
+</style>
+<section class="hero" id="top" data-blue>
+  <!-- луч из макета: фото в треугольной маске + градиент поверх -->
+  <svg class="hero-ray" viewBox="0 0 1440 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <clipPath id="ray"><path d="M-135.5 800L1725 483.5L1522 -125.5Z"/></clipPath>
+      <linearGradient id="rayGrad" x1="1689.5" y1="-178.5" x2="-359.5" y2="-32.5" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#5EF48A"/><stop offset=".2296" stop-color="#4CDCC5" stop-opacity="0"/><stop offset=".7324" stop-color="#42D0E2" stop-opacity=".5"/><stop offset=".8636" stop-color="#39C4FF"/><stop offset="1" stop-color="#39C4FF"/>
+      </linearGradient>
+    </defs>
+    <g clip-path="url(#ray)">
+      <image href="assets/hero-photo.jpg" x="-184" y="-120" width="1813" height="1117" preserveAspectRatio="xMidYMid slice"/>
+      <path d="M-135.5 800L1725 483.5L1522 -125.5Z" fill="url(#rayGrad)"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1 class="h2">Пусть у детей будет больше хороших историй</h1>
+    <p class="h5 give">Вы дарите книгу или игру — «Просвет» добавляет вторую такую же.</p>
+    <div class="bottom">
+      <p class="h5">Помогите собрать книги и игры для детей, которые надолго оказались в больнице или хосписе.</p>
+      <div class="cta">
+        <span class="dates">Акция проходит с 00.00 по 00.00.2026</span>
+        <a class="btn btn-white fill" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{position:relative;z-index:2;overflow:hidden}
+.about-head{padding:120px var(--pad) 48px;text-align:center;display:grid;gap:24px}
+.about-head .h2{text-wrap:balance}
+.stack{display:grid;padding-top:0}
+.plate{position:relative;background:#fff;border:1px solid #e3e3e3;border-bottom:0;border-radius:40px 40px 0 0;min-height:440px;padding:60px var(--pad) 40px;will-change:transform}
+.plate+.plate{margin-top:-194px}
+.plate .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:515px 1fr;column-gap:135px;align-content:start}
+.plate .txt{display:grid;gap:20px;max-width:708px}
+.plate.green{background:var(--green);border:0;border-radius:40px;min-height:583px;padding:80px 115px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}
+.plate.green .tile{max-width:779px}
+.plate.green .txt{max-width:656px;gap:20px}
+:root{--ch:clamp(320px,50vw,720px)}
+.about{z-index:3}
+.corner-wrap{position:relative;z-index:2;margin-top:-40px;height:var(--ch)}
+/* секция «Как подарить» заходит под фото: в углах и при выезде виден её фон */
+.how{margin-top:calc(var(--ch)*-1);padding-top:var(--ch);z-index:1}
+.corner{height:100%;border-radius:var(--r);overflow:hidden;will-change:transform}
+.corner img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1100px){.plate .in{grid-template-columns:1fr;row-gap:28px}.plate.green{padding:64px 40px 80px}}
+@media (max-width:760px){.about-head{padding-top:72px}.plate{min-height:0;padding:36px 16px 140px;border-radius:28px 28px 0 0}.plate+.plate{margin-top:-104px}.plate.green{padding:44px 20px 76px;gap:24px;border-radius:28px;min-height:0}.plate.green .btn{width:100%}}
+</style>
+<section class="about sheet" id="about">
+  <div class="about-head">
+    <h2 class="h2">Приглашаем<br>дарить добро вместе!</h2>
+    <p class="h5">Чтобы даже в непогожий день у ребёнка<br>был повод для радости</p>
+  </div>
+  <div class="stack" id="stack">
+    <article class="plate">
+      <div class="in">
+        <h3 class="tile">Что такое «Добрая полка»</h3>
+        <div class="txt bm"><p>В больницах, хосписах и социальных учреждениях дети порой проводят много времени.</p><p>Мы хотим, чтобы у них был уголок, где можно устроиться с книжкой, почитать вслух или собрать компанию за настольной игрой. Такой уголок мы назвали «Доброй полкой».</p></div>
+      </div>
+    </article>
+    <article class="plate">
+      <div class="in">
+        <h3 class="tile">500 книг от «Просвета» уже в пути</h3>
+        <div class="txt bm"><p>Первые «Добрые полки» появятся в 10 детских учреждениях.</p><p>В каждом уголке наведём уют — поставим книжный шкаф, стол и стулья. Для каждой полки мы передадим по 50 книг — за наш счёт. На таких полках будут и ваши подарки.</p></div>
+      </div>
+    </article>
+    <article class="plate green">
+      <h3 class="tile">Вы дарите — мы доставляем<br>и удваиваем ваш подарок!</h3>
+      <div class="txt h5"><p>Если вы выберете для детей книгу или настольную игру, мы добавим к ней вторую.</p><p>Так у детей будет ещё больше игр и книг, чтобы хорошо проводить время.</p></div>
+      <a class="btn btn-white btn-lg fill blue" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
+    </article>
+  </div>
+</section>
+<div class="corner-wrap" id="cornerWrap"><figure class="corner" id="corner"><img src="assets/corner.jpg" alt="Девочка обнимает плюшевого медведя" loading="lazy"></figure></div>
+
+<style>
+/* фиксированный фон: fixed-слой внутри секции с clip-path */
+.how{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
+.how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
+.how-in{position:relative;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:1665px}
+.how-in>*{position:absolute}
+.how .h2{left:var(--pad);top:160px;width:655px}
+.st{width:calc(555/1360*100% - var(--pad)*0);display:grid;gap:20px}
+.st .num{font-weight:600}
+.st .body{display:grid;gap:24px;color:var(--navy)}
+.s1{left:var(--pad);top:446px}.s2{left:calc(var(--pad) + (774/1360)*(100% - var(--pad)*2));top:703px}.s3{left:var(--pad);top:1059px}
+.s1 .body,.s3 .body{max-width:440px}.s2 .body{max-width:529px}
+.ln{fill:none;stroke:#000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;height:auto;overflow:visible}
+.l1{left:calc(var(--pad) + (569/1360)*(100% - var(--pad)*2));top:460px;width:calc(162/1360*(100% - var(--pad)*2))}
+.l2{left:calc(var(--pad) + (158/1360)*(100% - var(--pad)*2));top:898px;width:calc(573/1360*(100% - var(--pad)*2))}
+.l3{left:calc(var(--pad) + (423/1360)*(100% - var(--pad)*2));top:1339px;width:calc(258/1360*(100% - var(--pad)*2))}
+.how .go{left:50%;top:1498px;transform:translateX(-50%)}
+.how .go:hover{transform:translateX(-50%)}
+.fade{opacity:0;translate:0 32px;transition:opacity .7s ease,translate .7s ease}
+.fade.in{opacity:1;translate:0 0}
+@media (max-width:1100px){
+  .how-in{height:auto;padding-top:96px;padding-bottom:96px;display:grid;gap:56px}
+  .how-in>*{position:static;width:auto!important;transform:none!important}
+  .how .h2{width:auto}.ln{display:none}.how .go{justify-self:start}
+}
+@media (max-width:760px){.how-in{padding-top:72px;padding-bottom:72px;gap:44px}.how .go{width:100%}}
+</style>
+<section class="how" id="how">
+  <div class="how-bg" aria-hidden="true"></div>
+  <div class="how-in" id="howIn">
+    <h2 class="h2">Как подарить детям книгу или игру</h2>
+    <div class="st s1 fade" data-at=".04"><span class="num bm">01</span><h3 class="tile">Сначала<br>выберите подарок</h3><div class="body bm"><p>Перейдите в подборку «Добрая полка». Добавьте в корзину книги или настольные игры, которые хотите подарить детям.</p></div></div>
+    <svg class="ln l1" viewBox="0 0 162 320" aria-hidden="true"><path d="M0.5 76.5841C50.3713 81.2605 90.9403 77.085 104.548 72.7584C132.686 63.8124 149.218 45.0559 156.709 32.9647C167.286 15.8917 158.325 -0.885664 139.202 0.590792C118.869 2.16069 90.4833 67.599 83.5406 84.0717C78.8735 95.1451 75.3319 109.893 72.6307 133.347C66.2771 188.513 67.8941 224.788 69.4519 233.735C79.017 288.664 108.963 311.254 158.783 318.737" data-a=".12" data-b=".30"/></svg>
+    <div class="st s2 fade" data-at=".30"><span class="num bm">02</span><h3 class="tile">Оформите заказ для «Доброй полки»</h3><div class="body bm"><p>При оформлении заказа оставьте свои контакты, выберите «Добрую полку» в разделе «Способ доставки» и оплатите покупку.</p><p>Каждую позицию мы удвоим — «Просвет» оплатит второй экземпляр, чтобы больше детей смогли хорошо провести время. Доставку тоже берём на себя.</p></div></div>
+    <svg class="ln l2" viewBox="0 0 573 153" aria-hidden="true"><path d="M572.235 0.500122C570.269 4.87171 553.176 32.6697 535.385 51.8757C517.595 71.0818 508.291 72.71 492.056 79.3896C475.821 86.0693 415.709 70.4938 402.161 60.8904C393.988 55.0968 388.537 38.1669 399.003 32.0325C401.984 30.2852 408.305 29.9182 412.728 30.3933C417.15 30.8684 422.927 33.8315 426.993 38.9974C431.06 44.1633 432.521 50.3156 432.186 57.5736C431.85 64.8316 428.977 67.7745 422.448 72.8981C415.918 78.0218 396.961 83.9144 385.309 87.0136C373.656 90.1128 348.023 89.1625 293.723 86.6634C239.422 84.1643 178.131 78.4804 133.249 75.2656C88.3664 72.0508 49.3528 76.1649 26.1855 95.0736C3.01833 113.982 1.03172 143.859 0.5 151.579" data-a=".40" data-b=".56"/></svg>
+    <div class="st s3 fade" data-at=".56"><span class="num bm">03</span><h3 class="tile">Посмотрите,<br>в каких местах появились полки</h3><div class="body bm"><p>Мы распределим книги и игры между учреждениями и передадим их детям. Когда полки установят, пришлём вам фотоотчёт на почту.</p></div></div>
+    <svg class="ln l3" viewBox="0 0 258 123" aria-hidden="true"><path d="M0.5 0.5C10.8594 13.7335 35.4156 19.5256 80.3594 23.7335C108.291 26.3486 141.864 28.7443 167.786 31.2755C203.219 34.7353 217.225 40.1619 225.045 44.0951C250.993 57.1473 260.482 94.8522 255.138 122.114" data-a=".66" data-b=".78"/></svg>
+    <a class="btn btn-white btn-lg fill go fade" data-at=".76" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
+  </div>
+</section>
+
+<style>
+.books{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
+.books .how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
+.bk-pin{position:sticky;top:0;height:100vh;min-height:760px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:96px 0 48px}
+.books-head{display:grid;gap:24px;margin-bottom:56px;width:100%}
+.books-head .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--navy)}
+.strip{display:flex;gap:var(--gap);padding:0 var(--pad) 0 max(var(--pad),calc((100vw - var(--max))/2));will-change:transform;width:max-content}
+.book{flex:0 0 clamp(308px,26vw,460px);background:#fff;color:var(--navy);border-radius:var(--r);padding:24px 24px 32px;display:grid;gap:24px;align-content:start;text-decoration:none;scroll-snap-align:start;transition:translate .2s}
+.book:hover{translate:0 -4px}
+.book img{width:100%;aspect-ratio:260/354;object-fit:cover}
+.book h3{font-weight:600;font-size:20px;line-height:24px}
+@media (max-width:900px){
+  .bk-pin{position:static;height:auto;min-height:0;overflow:visible;padding:72px 0}
+  .strip{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none;padding-bottom:8px}
+  .strip::-webkit-scrollbar{display:none}
+}
+@media (max-width:760px){.books-head{margin-bottom:32px}.books-head .cols{grid-template-columns:1fr}.book{flex-basis:240px}}
+</style>
+<section class="books" id="books">
+  <div class="how-bg" aria-hidden="true"></div>
+  <div class="bk-pin">
+    <div class="wrap books-head">
+      <h2 class="tile">Что можно подарить детям</h2>
+      <div class="cols bm">
+        <p>За один вечер с книгой можно прожить целое лето вместе с героями, а потом ещё долго думать, засыпая, — как они там. И такими историями хочется делиться.</p>
+        <p>Мы собрали для «Доброй полки» художественные книги, семейные и образовательные настольные игры. Выберите, что вам самим хотелось бы подарить.</p>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<style>
+/* продолжение зафиксированного градиента с блоков выше */
+.count,.hs{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
+.count .how-bg,.hs .how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
+.count{padding:40px 0}
+.count .wrap,.hs .wrap{position:relative}
+.hs{padding:64px 0 calc(120px + var(--sheet));margin-bottom:calc(var(--sheet)*-1)}
+.hs-head{display:grid;grid-template-columns:555px 1fr;column-gap:135px;margin-bottom:40px}
+.hs-head p{max-width:670px;color:var(--navy)}
+.hs-track{position:relative;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:0 var(--pad) 8px max(var(--pad),calc((100vw - var(--max))/2));scroll-padding-left:max(var(--pad),calc((100vw - var(--max))/2));cursor:grab}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.inst{flex:0 0 440px;min-height:312px;background:#fff;color:var(--navy);border-radius:var(--r);padding:40px;display:grid;gap:24px;align-content:start;text-decoration:none;scroll-snap-align:start;transition:translate .2s}
+.inst:hover{translate:0 -4px}
+.inst .sub{opacity:.6}
+.arrows{display:flex;gap:12px;margin-top:32px}
+.arrows button{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--navy);background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,opacity .15s}
+.arrows button:hover:not(:disabled){background:var(--navy);color:#fff}
+.arrows button:disabled{opacity:.3;cursor:default}
+@media (max-width:900px){.hs-head{grid-template-columns:1fr;row-gap:16px}.inst{flex-basis:min(82vw,360px);min-height:220px;padding:28px}}
+@media (max-width:760px){.hs{padding:48px 0 calc(72px + var(--sheet))}.arrows{display:none}}
+</style>
+<section class="count"><div class="how-bg" aria-hidden="true"></div><div class="wrap"><h2 class="slogan">500 книг и игр уже отправляются детям</h2></div></section>
+<section class="hs" id="institutions">
+  <div class="how-bg" aria-hidden="true"></div>
+  <div class="wrap hs-head">
+    <h2 class="h5">Где появятся первые<br>«Добрые полки»</h2>
+    <p class="bm">Для первого этапа «Просвет» выбрал десять детских учреждений. В каждом из них появится свой уголок для чтения и игр.</p>
+  </div>
+  <div class="hs-track" id="track" tabindex="0" data-lenis-prevent-horizontal aria-label="Учреждения, листайте вбок"></div>
+  <div class="wrap arrows">
+    <button id="iPrev" aria-label="Предыдущие учреждения"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="iNext" aria-label="Следующие учреждения"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</section>
+
+<style>
+.apply{position:relative;z-index:3;background:var(--green);border-radius:var(--sheet);padding:120px 0 100px}
+.apply-head{display:grid;grid-template-columns:555px 1fr;column-gap:135px;margin-bottom:64px}
+.apply-head .txt{display:grid;gap:20px}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.cond article{background:#fff;border-radius:var(--r);padding:40px;display:grid;gap:20px;align-content:start}
+.form-wrap{position:relative;z-index:2;margin-top:-60px}
+.form-box{position:relative;background:#fff;border-radius:var(--r);padding:160px 0 80px;will-change:transform}
+.form-box .wrap{display:grid;grid-template-columns:555px 1fr;column-gap:135px}
+.form-box .desc{display:grid;gap:24px;align-content:start;justify-items:start}
+.form-box .desc .btn{min-width:240px}
+form{display:grid;gap:16px}
+.f{display:grid;gap:8px}
+.f label,.f .lbl{font-size:16px;line-height:24px;opacity:.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.f input,.f select{width:100%;height:70px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;font:400 20px/28px Inter,sans-serif;color:var(--navy);appearance:none}
+.f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23000126' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 24px center no-repeat;padding-right:60px}
+.f input::placeholder{color:rgba(0,1,38,.4)}.f select:invalid{color:rgba(0,1,38,.4)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,1,38,.12)}
+.f.err input,.f.err select,.f.err .file{border-color:#e5484d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.file{position:relative;display:flex;align-items:center;gap:16px;height:70px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(0,1,38,.4)}
+.file.has .name{color:var(--navy);font-weight:600}
+.file .repl{font-weight:500;opacity:.6;display:none}.file.has .repl{display:inline}
+.hint{font-size:16px;line-height:24px;color:#e5484d;display:none}.err .hint{display:block}
+.send{display:grid;gap:40px;justify-items:start}
+.agree{display:flex;gap:12px;align-items:center;font-size:16px;line-height:24px;cursor:pointer}
+.agree input{width:24px;height:24px;margin:0;accent-color:var(--navy);flex:none}.agree span{opacity:.7}
+.send .btn{min-width:240px}
+.msg{border-radius:16px;padding:24px;background:var(--grey);display:none}.msg.show{display:block}.msg h3{margin-bottom:8px}
+@media (max-width:1100px){.apply-head,.form-box .wrap{grid-template-columns:1fr;row-gap:32px}}
+@media (max-width:760px){.apply{padding:72px 0 88px}.cond{grid-template-columns:1fr}.cond article{padding:28px}.form-box{padding:96px 0 56px}.two{grid-template-columns:1fr;gap:16px}.f input,.f select,.file{height:60px;font-size:17px}.send .btn{width:100%}}
+</style>
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div class="apply-head">
+      <h2 class="tile">«Добрая полка» может появиться<br>и у вас</h2>
+      <div class="txt bm"><p>Если вы представляете детскую больницу, хоспис, реабилитационный центр или социальное учреждение для детей, будем рады вашей заявке.</p><p>Подать её могут и другие учреждения, где дети живут постоянно или находятся на временном обеспечении.</p></div>
+    </div>
+    <div class="cond bm">
+      <article><h3 class="h5">Заявку можно подать<br>уже сейчас</h3><p>Первые десять площадок уже выбраны, но заявки на следующие этапы мы принимаем круглый год.<br>Площадки выберет комиссия «Просвета».</p></article>
+      <article><h3 class="h5">От вас — анкета и место<br>для «Доброй полки»</h3><p>Важно, чтобы у вас было место для книжного шкафа, стола и стульев, где дети смогут собираться, читать и играть вместе.</p></article>
+    </div>
+  </div>
+</section>
+<div class="form-wrap" id="formWrap"><section class="form-box" id="form-box">
+  <div class="wrap">
+    <div class="desc">
+      <h3 class="h5">Расскажите немного о детях,<br>для которых хотите обустроить «Добрую полку»</h3>
+      <p class="bm">Скачайте и заполните анкету. Затем укажите в форме контакты ответственного сотрудника и прикрепите заполненную анкету.</p>
+      <a class="btn btn-line" href="#" id="dl">Скачать анкету</a>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label class="sr" for="org">Наименование организации</label><input id="org" name="org" required placeholder="Например, ГБУЗ «Детская больница № 1»"></div>
+      <div class="f"><label class="sr" for="reg">Регион</label><select id="reg" name="region" required><option value="" disabled selected hidden>Выберите регион</option></select></div>
+      <div class="f"><label for="fio">ФИО ответственного лица</label><input id="fio" name="fio" required autocomplete="name" placeholder="Иванова Мария Петровна"></div>
+      <div class="two">
+        <div class="f"><label for="tel">Телефон ответственного лица</label><input id="tel" name="tel" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+        <div class="f"><label for="mail">Почта ответственного лица</label><input id="mail" name="email" type="email" required autocomplete="email" placeholder="name@example.ru"></div>
+      </div>
+      <div class="f" id="fileF"><span class="lbl">Заполненная анкета</span>
+        <label class="file" id="fileL"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5L12.5 20C10.6 21.9 7.4 21.9 5.5 20C3.6 18.1 3.6 14.9 5.5 13L14 4.5C15.3 3.2 17.4 3.2 18.7 4.5C20 5.8 20 7.9 18.7 9.2L10.3 17.6C9.6 18.3 8.5 18.3 7.8 17.6C7.1 16.9 7.1 15.8 7.8 15.1L15.5 7.5" stroke="#000126" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="name" id="fileN">Прикрепить файл</span><span class="repl">Заменить</span><input type="file" id="file" name="file" accept=".doc,.docx,.pdf,.odt"></label>
+        <span class="hint">Прикрепите заполненную анкету.</span></div>
+      <div class="send">
+        <label class="agree"><input type="checkbox" id="ok" required><span>Я соглашаюсь на обработку персональных данных</span></label>
+        <button class="btn btn-navy" type="submit">Отправить заявку</button>
+      </div>
+      <div class="msg" id="msgOk" role="status"><h3 class="h5">Спасибо, что рассказали о ваших ребятах</h3><p class="bm">Мы получили анкету вашего учреждения и рассмотрим её, когда будем выбирать, где появятся следующие «Добрые полки».</p></div>
+      <div class="msg" id="msgErr" role="alert"><p class="bm">Заявка не отправилась. Попробуйте ещё раз.</p></div>
+    </form>
+  </div>
+</section></div>
+
+<style>
+.final{position:relative;margin-top:calc(var(--r)*-1);padding:calc(160px + var(--r)) 0 160px;color:#fff;text-align:center;background:var(--blue);overflow:hidden}
+.fin-ray{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.fin-ray g.mv{will-change:transform}
+.final .wrap{position:relative;z-index:1}
+.final .wrap{display:grid;gap:32px;justify-items:center}
+.final p{max-width:900px;opacity:.9}
+.final .slogan{text-wrap:balance}
+@media (max-width:760px){.final{padding:calc(88px + var(--r)) 0 88px}}
+</style>
+<section class="final" data-blue id="final">
+  <!-- луч кодом: форма и градиент из макета, размытие 100, слегка следует за курсором -->
+  <svg class="fin-ray" viewBox="0 0 1440 892" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="finBlur" x="-400" y="-300" width="2300" height="1500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="50"/></filter>
+      <linearGradient id="finGrad" x1="1877.18" y1="508.7" x2="497.34" y2="1739.71" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#5EF48A"/><stop offset=".2305" stop-color="#39C4FF"/><stop offset=".7365" stop-color="#fff"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#finBlur)"><g class="mv" id="finRay"><path d="M-241.667 919.777L1613.65 -71.7747L1581.42 479.028Z" fill="url(#finGrad)"/></g></g>
+  </svg>
+  <div class="wrap">
+    <h2 class="slogan">Подарите детям историю, которую любите сами</h2>
+    <p class="bm">Может быть, ту самую книжку, которую вы столько раз перечитывали, что помните целые фразы наизусть. Или ту, обложку которой вы до сих пор узнаёте с улыбкой.</p>
+    <p class="bm">Выберите в нашей подборке книгу или игру, которой хочется поделиться, — для неё найдётся место на «Доброй полке».</p>
+    <a class="btn btn-white btn-lg fill" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
+  </div>
+</section>
+
+<style>
+.faq{padding:120px 0;position:relative;z-index:1;background:#fff}
+.faq-head{display:grid;gap:24px;margin-bottom:48px}.faq-head p{opacity:.6}
+.faq-grid{display:grid;grid-template-columns:440px 1fr;column-gap:135px;align-items:start}
+.faq-grid .contact{position:sticky;top:104px} /* плашка едет за скроллом в пределах блока */
+.contact{background:var(--grey);border-radius:var(--r);padding:40px;display:grid;gap:16px}
+.contact p{opacity:.7}
+.contact a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+details{border-bottom:1px solid #e1e3ea}
+summary{list-style:none;display:flex;gap:40px;align-items:center;justify-content:space-between;padding:32px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:24px;height:24px;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:5px;right:5px;top:11px;height:2px;border-radius:1px;background:var(--navy);transition:transform .2s}
+summary i::after{transform:rotate(90deg)}details[open] summary i::after{transform:rotate(0)}
+details .a{padding:0 64px 32px 0;display:grid;gap:16px;opacity:.7}
+.faq-link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;opacity:1}
+details .a .faq-link{justify-self:start}
+@media (max-width:1100px){.faq-grid{grid-template-columns:1fr;row-gap:32px}.faq-grid .contact{order:2;position:static}}
+@media (max-width:760px){.faq{padding:72px 0}summary{padding:24px 0;gap:16px}details .a{padding-right:0}.contact{padding:28px}}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head"><h2 class="tile">Разложили всё по полочкам</h2><p class="h5">Собрали ответы на самые частые вопросы о «Доброй полке»</p></div>
+    <div class="faq-grid">
+      <aside class="contact bm"><h3 class="h5">Вопросы об акции</h3><p>Если у вас остались вопросы об акции «Добрая полка», напишите нашей команде спецпроектов.</p><a href="https://prosv.ru/help/specproekty-i-konkursy/">Написать команде спецпроектов ↗</a></aside>
+      <div class="bm" id="faqList"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:33px 0 40px;color:#fff}
+.foot .wrap{display:grid;grid-template-columns:555px 416px 1fr;gap:var(--gap)}
+@media (max-width:1100px){.foot .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.foot .col{display:grid;gap:12px;align-content:start}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot .dim{opacity:.7}.foot .c{font-size:16px;line-height:24px}
+.foot .fs{font:500 16px/24px Inter,sans-serif;gap:12px}
+.foot .fl{gap:24px}.foot .fl .logo{color:#fff}
+@media (max-width:760px){.foot{padding:72px 0 32px}.foot .wrap{grid-template-columns:1fr;row-gap:28px}.foot .col:first-child{order:3}}
+</style>
+<footer class="foot" data-blue>
+  <div class="wrap">
+    <div class="col fl"><a href="#top" class="logo" aria-label="Просвет — пространство знаний и открытий"><svg viewBox="0 0 115 18" fill="currentColor" aria-hidden="true"><path d="M0.224609 0.366211H13.2704V13.1382H10.2238V2.84945H3.27984V13.1382H0.233337L0.224609 0.366211Z"/><path d="M99.8325 6.78204V7.58421H87.6447C87.761 8.88279 88.1789 9.78727 88.8985 10.2976C89.6182 10.808 90.8139 11.0632 92.4857 11.0632C95.0584 11.0632 96.4756 10.4714 96.7372 9.28795H99.611C99.4622 10.6667 98.774 11.7131 97.5463 12.4269C96.3186 13.1407 94.6155 13.4976 92.4368 13.4976C89.7827 13.4976 87.8331 12.946 86.5879 11.8427C85.3428 10.7394 84.7191 9.0223 84.7168 6.69136C84.7168 4.38948 85.3266 2.69911 86.5461 1.62024C87.7656 0.541383 89.6943 0.00195312 92.3322 0.00195312C94.9701 0.00195312 96.8784 0.529178 98.0572 1.58362C99.2361 2.63807 99.8278 4.37088 99.8325 6.78204ZM87.6935 5.27361H96.7372C96.6709 4.26915 96.2936 3.54778 95.6054 3.10949C94.9171 2.67121 93.8278 2.45206 92.3374 2.45206C90.8482 2.45206 89.7437 2.66713 89.0241 3.09728C88.3045 3.52743 87.8609 4.2552 87.6935 5.28059V5.27361Z"/><path d="M109.44 13.1382H106.394V2.84945H101.553V0.366211H114.33V2.84771H109.447L109.44 13.1382Z"/><path d="M54.7637 3.46852C55.4927 2.82911 56.7413 2.50882 58.5095 2.50766C60.2778 2.50649 61.5107 2.82678 62.2083 3.46852C62.6385 3.88148 62.9385 4.41127 63.0715 4.99264H66.1807C65.9308 3.55687 65.3495 2.44081 64.4369 1.64445C63.1755 0.549316 61.1991 0.00174555 58.5078 0.00174555C55.7734 0.00174555 53.7756 0.541176 52.5142 1.62004C52.0256 2.04008 51.6275 2.55506 51.3441 3.1337L53.6773 6.42085C53.7279 5.05019 54.0871 4.06317 54.7637 3.46852ZM63.1342 8.27282C62.9668 9.05174 62.6553 9.65221 62.1995 10.0742C61.495 10.7055 60.2662 11.0211 58.513 11.0211C56.7599 11.0211 55.5072 10.7055 54.755 10.0742C54.5596 9.89215 54.3926 9.68169 54.2598 9.44992L49.2445 2.37687C49.044 2.10853 48.8154 1.86241 48.5626 1.64271C47.3001 0.547571 45.3237 0 42.6335 0C39.8969 0 37.8984 0.539436 36.6382 1.6183C35.378 2.69716 34.7473 4.4038 34.7461 6.73823C34.7461 9.07267 35.3727 10.784 36.626 11.8721C37.8792 12.9603 39.8817 13.5038 42.6335 13.5026C45.3191 13.5026 47.2954 12.9591 48.5626 11.8721C49.0414 11.4562 49.4336 10.9502 49.7171 10.3829L47.3995 7.10095C47.3472 8.46813 46.9932 9.46213 46.3305 10.0742C45.6237 10.7055 44.3948 11.0211 42.644 11.0211C40.8734 11.0211 39.6202 10.7055 38.8843 10.0742C38.1646 9.40807 37.8042 8.29665 37.8031 6.73998C37.8019 5.1833 38.1664 4.09281 38.8965 3.46852C39.6254 2.82911 40.8746 2.50882 42.644 2.50766C44.4134 2.50649 45.6463 2.82678 46.3427 3.46852C46.5245 3.6589 46.6907 3.86359 46.8397 4.08061L51.8184 11.1258H51.8289C52.0288 11.3961 52.2574 11.644 52.5107 11.8651C53.7651 12.9521 55.7676 13.4956 58.5183 13.4956C61.205 13.4956 63.1813 12.9521 64.4473 11.8651C65.4134 11.0316 66.0093 9.83124 66.2348 8.2641L63.1342 8.27282Z"/><path d="M82.6255 9.45536C82.6255 7.88589 81.7535 6.87621 80.0097 6.42455C80.8095 6.11066 81.3687 5.74212 81.6873 5.31895C82.0058 4.89577 82.1651 4.32553 82.1651 3.60823C82.1651 2.21315 81.4466 1.26508 80.0097 0.764016C79.2284 0.502438 78.2362 0.368164 77.0312 0.368164H69.0234V13.1401H77.0347C80.7677 13.1401 82.6348 11.9322 82.6359 9.51639C82.6255 9.49372 82.6255 9.47454 82.6255 9.45536ZM72.0368 2.79909H76.7312C77.5491 2.79909 78.1438 2.90198 78.5117 3.10426C78.6885 3.19837 78.8345 3.34123 78.9325 3.51588C79.0305 3.69053 79.0763 3.88962 79.0645 4.08954C79.0645 4.56037 78.9006 4.8888 78.5728 5.07481C78.2449 5.26082 77.6881 5.35383 76.9022 5.35383H72.0368V2.79909ZM78.9058 10.3534C78.5024 10.586 77.8427 10.7022 76.9266 10.7022H72.0438V7.66442H76.958C77.8601 7.66442 78.5117 7.79057 78.9128 8.04284C79.3139 8.29512 79.5144 8.70202 79.5144 9.26354C79.5264 9.48395 79.4758 9.70325 79.3684 9.8961C79.261 10.089 79.1012 10.2475 78.9076 10.3534H78.9058Z"/><path d="M30.5705 1.6464C29.3079 0.548941 27.3316 0.000792405 24.6414 0.00195497C22.6209 0.00195497 21.002 0.296667 19.7848 0.886087V0.362933H16.7383V17.8014H19.7848V12.6344C20.9985 13.2227 22.6174 13.5174 24.6414 13.5185C27.3304 13.5185 29.3068 12.9744 30.5705 11.8863C31.8342 10.7981 32.4655 9.08508 32.4643 6.74716C32.4643 4.44528 31.833 2.74503 30.5705 1.6464ZM28.3924 10.05C27.6949 10.715 26.5201 11.0469 24.8681 11.0457C23.2161 11.0446 21.9373 10.7045 21.0316 10.0256C20.1306 9.34317 19.6802 8.3858 19.6802 7.15348V6.22924C19.6802 3.73205 21.449 2.48345 24.9867 2.48345C26.6085 2.48345 27.7553 2.79967 28.4273 3.43211C29.0993 4.06454 29.4347 5.1591 29.4335 6.71577C29.437 8.27128 29.09 9.3827 28.3924 10.05Z"/></svg><span class="tag">Пространство знаний<br>и открытий</span></a><span class="c dim">© 2026</span></div>
+    <div class="col fs"><a href="#">Положение об акции</a><a href="#">Публичная оферта</a><a href="#">Политика обработки персональных данных</a></div>
+    <div class="col fs dim"><span>+7 (000) 000-00-00</span><span>email@prosv.ru</span><a href="#">Юридическая информация</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+{
+const COLL='https://prosv.ru/selection/dobraya-polka2482497';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// книги
+const BOOKS=[['Тайны и загадки старой Москвы','c1'],['Отель “Бледный Лис”','c2'],['История, рассказанная учеником яснополянской школы','c3'],['Как Иван в сказку попал','c4'],['Люди в черном и других морях России','c5']];
+const strip=document.getElementById('strip');
+strip.innerHTML=BOOKS.map(([t,f])=>`<a class="book" href="${COLL}"><img src="assets/${f}.jpg" alt="Обложка: ${esc(t)}"><h3>${esc(t)}</h3></a>`).join('');
+// учреждения
+const INST=[
+['НМИЦ детской гематологии, онкологии и иммунологии имени Дмитрия Рогачева, госпитальная школа «УчимЗнаем»','Москва','https://dgoi.ru/'],
+['Морозовская детская городская клиническая больница','Москва','https://мороздгкб.рф/'],
+['НИИ детской онкологии и гематологии имени Л. А. Дурнова НМИЦ онкологии имени Н. Н. Блохина','Москва','https://www.ronc.ru/'],
+['«Дом с маяком»','Москва и Московская область','https://mayak.help/'],
+['Федеральный детский реабилитационный центр «Кораблик» РДКБ','Подольск, Московская область','https://rdkb.ru/about/fdrc/'],
+['Лечебно-реабилитационный научный центр «Русское поле» НМИЦ имени Дмитрия Рогачева','Чехов, Московская область','https://fnkc.ru/'],
+['Педиатрическое отделение Видновской клинической больницы','Видное, Московская область','https://detstvo.zdrav.mosreg.ru/clinics/gbuz-mo-vidnovskaya-rkb-detskaya-poliklinika'],
+['Социально-реабилитационный центр для несовершеннолетних № 1','Тула, Тульская область','https://srcn1-tula.gosuslugi.ru/'],
+['Владимирский центр социальной помощи семье и детям','Владимир, Владимирская область','https://vladsrcn.social33.ru/'],
+['Областная детская клиническая больница','Владимир, Владимирская область','https://odkb33.gosuslugi.ru/'],
+['Областной социально-реабилитационный центр для несовершеннолетних «Добрый дом»','Кострома, Костромская область','https://dobriy-dom.ucoz.ru/'],
+['Центр медицинской реабилитации для детей Брянской областной детской больницы','Брянск, Брянская область','https://bodb.brkmed.ru/'],
+['СПб ГАУЗ «Хоспис (детский и взрослый)» — детская площадка','Санкт-Петербург','https://gauz-kidshospice.ru/'],
+['Центр социальной реабилитации инвалидов и детей-инвалидов Красносельского района — детское отделение','Санкт-Петербург','http://reabcentr.spb.ru/']];
+const track=document.getElementById('track');
+track.innerHTML=INST.map(([n,c,u])=>`<a class="inst" href="${esc(u)}"><h3 class="h5">${esc(n)}</h3><p class="bm sub">${esc(c)}</p></a>`).join('');
+// закреплённые секции: вертикальный скролл двигает ленту вбок
+const PINS=[{sec:document.getElementById('books'),track:strip,min:760,dist:0}];
+function sizeHS(){PINS.forEach(o=>{if(innerWidth<=900){o.sec.style.height='';o.track.style.transform='';return;}
+  const vis=o.track===strip?innerWidth:o.track.parentElement.clientWidth;
+  o.dist=Math.max(0,o.track.scrollWidth-vis);o.sec.style.height=(Math.max(o.min,innerHeight)+o.dist)+'px';});}
+function moveHS(){if(innerWidth<=900)return;PINS.forEach(o=>{const p=clamp(-o.sec.getBoundingClientRect().top/Math.max(1,o.dist));
+  o.track.style.transform=`translateX(${(-p*o.dist).toFixed(1)}px)`;if(o.bar)o.bar.style.width=(p*100)+'%';});}
+
+// учреждения: ручная прокрутка + стрелки + перетаскивание мышью
+const iPrev=document.getElementById('iPrev'),iNext=document.getElementById('iNext');
+const iStep=()=>(track.querySelector('.inst').offsetWidth+20)*(innerWidth>1100?2:1);
+iPrev.onclick=()=>track.scrollBy({left:-iStep()});iNext.onclick=()=>track.scrollBy({left:iStep()});
+const iState=()=>{iPrev.disabled=track.scrollLeft<4;iNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;};
+track.addEventListener('scroll',iState,{passive:true});iState();
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();iNext.click();}if(e.key==='ArrowLeft'){e.preventDefault();iPrev.click();}});
+let dx=null,sl=0,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=track.scrollLeft;moved=false;});
+addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>4){moved=true;track.classList.add('drag');}track.scrollLeft=sl-d;});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;track.classList.remove('drag');});
+track.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+track.querySelectorAll('a,img').forEach(el=>el.setAttribute('draggable','false'));
+
+// плашки: стартуют с зазором и по скроллу наезжают снизу на предыдущую
+const plates=[...document.querySelectorAll('.plate')];
+function movePlates(){
+  const vh=innerHeight,extra=innerWidth<=760?140:234;
+  const st=document.getElementById('stack'),base=st.getBoundingClientRect().top-st.offsetTop;
+  plates.forEach((p,i)=>{if(reduce){p.style.transform='';return;}
+    const top=base+p.offsetTop; // позиция без трансформа
+    const k=clamp((vh*0.95-top)/(vh*0.55));
+    p.style.transform=`translateY(${((1-k)*extra).toFixed(1)}px)`;});
+}
+
+// фото уголка выезжает из-под белого листа
+const cWrap=document.getElementById('cornerWrap'),corner=document.getElementById('corner');
+function moveCorner(){
+  if(reduce){corner.style.transform='';return;}
+  const r=cWrap.getBoundingClientRect(),vh=innerHeight;
+  const k=clamp((vh-r.top)/(vh*0.75));
+  corner.style.transform=`translateY(${(-(1-k)*r.height*0.7).toFixed(1)}px)`;
+}
+
+// форма заявки выезжает из-под зелёного листа
+const fWrap=document.getElementById('formWrap'),fBox=document.getElementById('form-box');
+function moveForm(){
+  if(reduce){fBox.style.transform='';return;}
+  const r=fWrap.getBoundingClientRect(),vh=innerHeight;
+  const k=clamp((vh-r.top)/(vh*0.7));
+  fBox.style.transform=`translateY(${(-(1-k)*Math.min(r.height*0.55,480)).toFixed(1)}px)`;
+}
+
+// луч в финале мягко следует за курсором
+{
+  const sec=document.getElementById('final'),ray=document.getElementById('finRay');
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    let tx=0,ty=0,tr=0,x=0,y=0,r=0,run=false;
+    const loop=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;r+=(tr-r)*.06;
+      ray.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(3)} -241.7 919.8)`);
+      if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tr-r)>.05)requestAnimationFrame(loop);else run=false;};
+    const go=()=>{if(!run){run=true;requestAnimationFrame(loop);}};
+    sec.addEventListener('pointermove',e=>{const b=sec.getBoundingClientRect(),mx=(e.clientX-b.left)/b.width-.5,my=(e.clientY-b.top)/b.height-.5;tx=mx*70;ty=my*40;tr=mx*-3;go();});
+    sec.addEventListener('pointerleave',()=>{tx=ty=tr=0;go();});
+  }
+}
+
+// «Как подарить»: линии прорисовываются, пункты проявляются
+const howIn=document.getElementById('howIn');
+const paths=[...howIn.querySelectorAll('.ln path')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return {p,L,a:+p.dataset.a,b:+p.dataset.b};});
+const fades=[...howIn.querySelectorAll('.fade')];
+function moveHow(){
+  const r=howIn.getBoundingClientRect(),vh=innerHeight;
+  const prog=clamp((vh*0.75-r.top)/r.height);
+  paths.forEach(({p,L,a,b})=>{const k=reduce?1:clamp((prog-a)/(b-a));p.style.strokeDashoffset=(L*(1-k)).toFixed(1);});
+  fades.forEach(el=>{if(reduce||prog>=+el.dataset.at||innerWidth<=1100&&el.getBoundingClientRect().top<vh*0.85)el.classList.add('in');});
+}
+
+// FAQ
+const QA=[
+['Кто может сделать подарок?',['Любой человек, которому исполнилось 18 лет.']],
+['Какие книги и игры можно подарить?',['Вы можете выбрать одну или несколько книг и настольных игр из подборки «Добрая полка». Она откроется по кнопке «Сделать подарок».']],
+['Как «Просвет» удвоит мой подарок?',['К каждой книге или настольной игре, которую вы подарите детям, мы добавим ещё один экземпляр за свой счёт. Если второго экземпляра не окажется, подберём похожую книгу или игру из подборки акции.','Можно подарить сразу несколько книг или игр — мы удвоим любое количество. Например, если вы выберете две книги и настольную игру, мы добавим ещё две книги и одну игру.']],
+['Нужно ли указывать адрес учреждения при заказе?',['Достаточно выбрать «Добрую полку» в разделе «Способ доставки». Мы сами распределим подарки между учреждениями и оплатим доставку.']],
+['Могу ли я выбрать, кому достанется мой подарок?',['Вы выбираете книги и настольные игры, которые хотите подарить детям. Учреждения для «Добрых полок» выбирает комиссия «Просвета», а мы берём на себя распределение и доставку подарков.']],
+['Как я узнаю, что заказ оплачен и книги доставлены?',['После оплаты на почту, указанную в заказе, придут подтверждение участия и кассовый чек. Когда полки установят, мы пришлём ссылку на общий фотоотчёт. В нём можно будет увидеть, где появились уголки для чтения и игр.']],
+['Нужно ли регистрироваться, чтобы сделать подарок?',['Отдельная регистрация не нужна. При оформлении заказа укажите свои контакты: на электронную почту мы пришлём чек, а позже — ссылку на фотоотчёт.']],
+['Можно ли оформить возврат на книгу или игру?',['По условиям акции «Добрая полка» возврат книг и настольных игр, купленных в подарок детям, не предусмотрен.']],
+['Заказ и оплата',['Если не получается оформить или оплатить заказ, вам поможет поддержка интернет-магазина. Мы передали все вводные об акции, коллеги помогут оформить заказ.'],{href:'#',label:'Связаться с поддержкой магазина ↗'}]];
+document.getElementById('faqList').innerHTML=QA.map(([q,a,l],i)=>`<details${i?'':' open'}><summary><span class="h5">${esc(q)}</span><i aria-hidden="true"></i></summary><div class="a">${a.map(p=>`<p>${esc(p)}</p>`).join('')}${l?`<a class="faq-link" href="${esc(l.href)}">${esc(l.label)}</a>`:''}</div></details>`).join('');
+
+// регионы (сокращённый список — подключить полный справочник)
+const REG=['Москва','Московская область','Санкт-Петербург','Ленинградская область','Брянская область','Владимирская область','Костромская область','Тульская область','Другой регион'];
+document.getElementById('reg').insertAdjacentHTML('beforeend',REG.map(r=>`<option>${esc(r)}</option>`).join(''));
+
+// форма
+const file=document.getElementById('file'),fileN=document.getElementById('fileN'),fileL=document.getElementById('fileL'),fileF=document.getElementById('fileF');
+file.addEventListener('change',()=>{const f=file.files[0];fileN.textContent=f?f.name:'Прикрепить файл';fileL.classList.toggle('has',!!f);if(f)fileF.classList.remove('err');});
+document.getElementById('dl').addEventListener('click',e=>e.preventDefault());
+const form=document.getElementById('form'),ok=document.getElementById('msgOk'),err=document.getElementById('msgErr');
+form.addEventListener('submit',e=>{e.preventDefault();ok.classList.remove('show');err.classList.remove('show');let bad=null;
+  for(const el of form.querySelectorAll('input[required]:not([type=checkbox]),select[required]')){const w=el.closest('.f');const v=el.checkValidity();w.classList.toggle('err',!v);if(!v&&!bad)bad=el;}
+  if(!file.files.length){fileF.classList.add('err');bad=bad||fileL;}
+  const agree=document.getElementById('ok');if(!agree.checked&&!bad)bad=agree;
+  if(bad){bad.focus();return;}
+  // здесь — отправка на сервер; при ошибке показать err, введённые данные не сбрасывать
+  ok.classList.add('show');});
+form.addEventListener('input',e=>{const w=e.target.closest('.f');if(w&&e.target.checkValidity())w.classList.remove('err');});
+
+// шапка: при открытом мобильном меню «рентген» выключается
+const hdr=document.getElementById('hdr');
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+const setMenu=o=>{nav.classList.toggle('open',o);hdr.classList.toggle('menu',o);burger.setAttribute('aria-expanded',o);};
+burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false);});
+
+// типограф: неразрывный пробел после коротких слов (предлоги, союзы, частицы) и перед тире
+const SHORT=/(^|[\s («„"])([А-ЯЁа-яё]{1,2}|[Дд]ля|[Бб]ез|[Нн]ад|[Пп]од|[Пп]ри|[Пп]ро|[Ии]ли|[Чч]то|[Кк]ак|[Чч]ем|[Ээ]то|[0-9]{1,4})[ ]+(?=\S)/g;
+function typo(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,option')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;(n=w.nextNode());){let t=n.nodeValue;if(!t.trim())continue;
+    t=t.replace(SHORT,'$1$2 ').replace(SHORT,'$1$2 ').replace(/ +([—–])/g,' $1');
+    if(t!==n.nodeValue)n.nodeValue=t;}
+}
+typo(document.body);
+
+let raf=0;
+// шапка над синими секциями — белая, без инверсии
+const blues=[...document.querySelectorAll('[data-blue]')];
+function hdrTone(){const y=36;hdr.classList.toggle('blue',blues.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y;}));}
+function frame(){raf=0;movePlates();moveCorner();moveForm();moveHow();moveHS();hdrTone();}
+const tick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+addEventListener('scroll',tick,{passive:true});
+addEventListener('resize',()=>{sizeHS();tick();});
+// инерционный скролл: колесо/тачпад с инерцией, якоря с учётом шапки
+if(!reduce&&window.Lenis){
+  const lenis=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:.9,anchors:true,autoRaf:true});
+  lenis.on('scroll',tick);
+  window.lenis=lenis;
+}
+const init=()=>{sizeHS();frame();};
+if(document.fonts)document.fonts.ready.then(init);init();
+}
+</script>
+</body>
+</html>
