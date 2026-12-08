@@ -81,12 +81,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;padding-top:165px;padding-bottom:calc(25px + var(--sheet))}
 .hero{margin-bottom:calc(var(--sheet)*-1)}
 .hero h1{max-width:1015px}
-.hero .give{max-width:462px;margin-top:18px}
-.hero .bottom{margin-top:auto;display:grid;grid-template-columns:785px 1fr 325px;gap:var(--gap);align-items:end;padding-top:48px}
-.hero .cta{grid-column:3;display:flex;flex-direction:column;gap:12px;text-align:center}
+.hero .give{max-width:565px;margin-top:25px}
+.hero .cta{width:354px;margin-top:42px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.hero .cta .btn{min-height:66px}
 .hero .dates{font-size:16px;line-height:24px;opacity:.7}
-@media (max-width:1100px){.hero .bottom{grid-template-columns:1fr 325px}.hero .cta{grid-column:2}}
-@media (max-width:760px){.hero{min-height:auto;background-position:70% center}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(41,194,255,.95),rgba(41,194,255,.75) 55%,rgba(41,194,255,.2))}.hero .wrap{padding-top:112px;padding-bottom:32px}.hero .bottom{grid-template-columns:1fr;padding-top:220px}.hero .cta{grid-column:1;text-align:left}.hero .cta .btn{width:100%}}
+@media (max-width:760px){.hero{min-height:auto;background-position:70% center}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(41,194,255,.95),rgba(41,194,255,.75) 55%,rgba(41,194,255,.2))}.hero .wrap{padding-top:112px;padding-bottom:32px}.hero .cta{width:100%;margin-top:220px}.hero .cta .btn{width:100%}}
 </style>
 <section class="hero" id="top" data-blue>
   <!-- луч из макета: фото в треугольной маске + градиент поверх -->
@@ -104,13 +103,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   </svg>
   <div class="wrap">
     <h1 class="h2">Пусть у детей будет больше хороших историй</h1>
-    <p class="h5 give">Вы дарите книгу или игру — «Просвет» добавляет вторую такую же.</p>
-    <div class="bottom">
-      <p class="h5">Помогите собрать книги и игры для детей, которые надолго оказались в больнице или хосписе.</p>
-      <div class="cta">
-        <span class="dates">Акция проходит с 00.00 по 00.00.2026</span>
-        <a class="btn btn-white fill" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
-      </div>
+    <p class="h5 give">Сделайте подарок детям, которые находятся в больницах или хосписах. Выберите книгу или игру — «Просвет» подарит ещё одну такую же.</p>
+    <div class="cta">
+      <a class="btn btn-white fill" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
+      <span class="dates">Акция проходит с 00.00 по 00.00.2026</span>
     </div>
   </div>
 </section>
@@ -145,13 +141,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   <div class="stack" id="stack">
     <article class="plate">
       <div class="in">
-        <h3 class="tile">Что такое «Добрая полка»</h3>
+        <h3 class="tile">Что такое<br>«Добрая полка»</h3>
         <div class="txt bm"><p>В больницах, хосписах и социальных учреждениях дети порой проводят много времени.</p><p>Мы хотим, чтобы у них был уголок, где можно устроиться с книжкой, почитать вслух или собрать компанию за настольной игрой. Такой уголок мы назвали «Доброй полкой».</p></div>
       </div>
     </article>
     <article class="plate">
       <div class="in">
-        <h3 class="tile">500 книг от «Просвета» уже в пути</h3>
+        <h3 class="tile">500 книг от «Просвета»<br>уже в пути</h3>
         <div class="txt bm"><p>Первые «Добрые полки» появятся в 10 детских учреждениях.</p><p>В каждом уголке наведём уют — поставим книжный шкаф, стол и стулья. Для каждой полки мы передадим по 50 книг — за наш счёт. На таких полках будут и ваши подарки.</p></div>
       </div>
     </article>
@@ -187,7 +183,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @media (max-width:1100px){
   .how-in{height:auto;padding-top:96px;padding-bottom:96px;display:grid;gap:56px}
   .how-in>*{position:static;width:auto!important;transform:none!important}
-  .how .h2{width:auto}.ln{display:none}.how .go{justify-self:start}
+  .how .h2{width:auto}.ln{display:none}.how .go{justify-self:start;left:auto;top:auto}
 }
 @media (max-width:760px){.how-in{padding-top:72px;padding-bottom:72px;gap:44px}.how .go{width:100%}}
 </style>
@@ -319,7 +315,7 @@ form{display:grid;gap:16px}
       <div class="txt bm"><p>Если вы представляете детскую больницу, хоспис, реабилитационный центр или социальное учреждение для детей, будем рады вашей заявке.</p><p>Подать её могут и другие учреждения, где дети живут постоянно или находятся на временном обеспечении.</p></div>
     </div>
     <div class="cond bm">
-      <article><h3 class="h5">Заявку можно подать<br>уже сейчас</h3><p>Первые десять площадок уже выбраны, но заявки на следующие этапы мы принимаем круглый год.<br>Площадки выберет комиссия «Просвета».</p></article>
+      <article><h3 class="h5">Заявку можно<br>подать уже сейчас</h3><p>Первые десять площадок уже выбраны, но заявки на следующие этапы мы принимаем круглый год.<br>Площадки выберет комиссия «Просвета».</p></article>
       <article><h3 class="h5">От вас — анкета и место<br>для «Доброй полки»</h3><p>Важно, чтобы у вас было место для книжного шкафа, стола и стульев, где дети смогут собираться, читать и играть вместе.</p></article>
     </div>
   </div>
