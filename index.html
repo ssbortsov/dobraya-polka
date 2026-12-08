@@ -182,7 +182,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* иллюстрации: вылетают по очереди */
 .dd{left:calc(var(--pad) + (var(--x) - 40)/1360*(100% - var(--pad)*2));top:calc(var(--y)*1px);width:calc(var(--w)/1360*(100% - var(--pad)*2));height:auto;pointer-events:none;opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.3);transition:opacity .45s ease var(--d,0s),transform .9s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
 .dd.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.dd{transition:none}}
+/* всплески у кнопки: вылетают из-за неё и «искрят» */
+.how .go{z-index:2}.dd.zap{z-index:1;transition:opacity .25s ease var(--d,0s),transform .7s cubic-bezier(.2,1.6,.4,1) var(--d,0s)}
+.dd.zl{transform-origin:100% 50%}.dd.zr{transform-origin:0 50%}
+.dd.zap.in{animation:zap 1.6s ease-in-out calc(var(--d) + .7s) infinite}
+.dd.zr.in{animation-name:zapR;animation-delay:calc(var(--d) + .85s)}
+@keyframes zap{0%,100%{rotate:0deg;scale:1;translate:0 0}8%{rotate:-7deg;scale:1.1;translate:-2px 1px}14%{rotate:4deg;scale:.97;translate:1px -1px}20%{rotate:-3deg;scale:1.06;translate:-1px 0}28%{rotate:0deg;scale:1;translate:0 0}55%{rotate:2deg;scale:1.03}62%{rotate:-2deg;scale:.99}70%{rotate:0deg;scale:1}}
+@keyframes zapR{0%,100%{rotate:0deg;scale:1;translate:0 0}8%{rotate:7deg;scale:1.1;translate:2px 1px}14%{rotate:-4deg;scale:.97;translate:-1px -1px}20%{rotate:3deg;scale:1.06;translate:1px 0}28%{rotate:0deg;scale:1;translate:0 0}55%{rotate:-2deg;scale:1.03}62%{rotate:2deg;scale:.99}70%{rotate:0deg;scale:1}}
+@media (prefers-reduced-motion:reduce){.dd{transition:none}.dd.zap.in{animation:none}}
 .fade.in{opacity:1;translate:0 0}
 @media (max-width:1100px){
   .how-in{height:auto;padding-top:96px;padding-bottom:96px;display:grid;gap:56px}
@@ -210,8 +217,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
     <img class="dd" src="assets/doodles/star-a.svg" alt="" aria-hidden="true" style="--x:152;--y:1044;--w:28;--fx:20px;--fy:-30px;--fr:-90deg;--d:0.12s">
     <img class="dd" src="assets/doodles/star-b.svg" alt="" aria-hidden="true" style="--x:21;--y:1006;--w:32;--fx:-40px;--fy:-30px;--fr:90deg;--d:0.24s">
     <img class="dd" src="assets/doodles/smile.svg" alt="" aria-hidden="true" style="--x:40;--y:1101;--w:143;--fx:-80px;--fy:40px;--fr:-20deg;--d:0.3s">
-    <img class="dd" src="assets/doodles/burst-l.svg" alt="" aria-hidden="true" style="--x:480;--y:1632;--w:65;--fx:-80px;--fy:0px;--fr:-30deg;--d:0.1s">
-    <img class="dd" src="assets/doodles/burst-r.svg" alt="" aria-hidden="true" style="--x:912;--y:1636;--w:66;--fx:80px;--fy:0px;--fr:30deg;--d:0.2s">
+    <img class="dd zap zl" src="assets/doodles/burst-l.svg" alt="" aria-hidden="true" style="--x:480;--y:1632;--w:65;--fx:210px;--fy:0px;--fr:-20deg;--d:0.35s">
+    <img class="dd zap zr" src="assets/doodles/burst-r.svg" alt="" aria-hidden="true" style="--x:912;--y:1636;--w:66;--fx:-210px;--fy:0px;--fr:20deg;--d:0.35s">
     <a class="btn btn-white btn-lg fill go fade" data-at=".76" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
   </div>
 </section>
