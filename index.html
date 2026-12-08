@@ -460,7 +460,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // книги
-const BOOKS=[['Тайны и загадки старой Москвы','c1'],['Отель “Бледный Лис”','c2'],['История, рассказанная учеником яснополянской школы','c3'],['Как Иван в сказку попал','c4'],['Люди в черном и других морях России','c5']];
+const BOOKS=[['Тайны и загадки старой Москвы','c1'],['Отель «Бледный Лис»','c2'],['История, рассказанная учеником яснополянской школы','c3'],['Как Иван в сказку попал','c4'],['Люди в черном и других морях России','c5']];
 const strip=document.getElementById('strip');
 strip.innerHTML=BOOKS.map(([t,f])=>`<a class="book" href="${COLL}"><img src="assets/${f}.jpg" alt="Обложка: ${esc(t)}"><h3>${esc(t)}</h3></a>`).join('');
 // учреждения
