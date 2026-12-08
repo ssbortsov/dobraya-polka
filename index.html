@@ -78,11 +78,11 @@ html.lenis{scroll-behavior:auto}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .hero{position:relative;min-height:max(768px,100svh);background:var(--blue);color:#fff;display:flex;overflow:hidden}
 .hero-ray{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;padding-top:165px;padding-bottom:calc(25px + var(--sheet))}
+.hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;padding-top:140px;padding-bottom:calc(25px + var(--sheet))}
 .hero{margin-bottom:calc(var(--sheet)*-1)}
-.hero h1{max-width:1015px}
-.hero .give{max-width:565px;margin-top:25px}
-.hero .cta{width:354px;margin-top:42px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.hero h1{max-width:1015px;line-height:1.056}
+.hero .give{max-width:565px;margin-top:12px}
+.hero .cta{width:354px;margin-top:40px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .hero .cta .btn{min-height:66px}
 .hero .dates{font-size:16px;line-height:24px;opacity:.7}
 @media (max-width:760px){.hero{min-height:auto;background-position:70% center}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(41,194,255,.95),rgba(41,194,255,.75) 55%,rgba(41,194,255,.2))}.hero .wrap{padding-top:112px;padding-bottom:32px}.hero .cta{width:100%;margin-top:220px}.hero .cta .btn{width:100%}}
@@ -121,7 +121,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .plate .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:515px 1fr;column-gap:135px;align-content:start}
 .plate .txt{display:grid;gap:20px;max-width:708px}
 .plate.green{background:var(--green);border:0;border-radius:40px;min-height:583px;padding:80px 115px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center}
-.plate.green .tile{max-width:779px}
+.plate.green .tile{max-width:none}
 .plate.green .txt{max-width:656px;gap:20px}
 :root{--ch:clamp(320px,50vw,720px)}
 .about{z-index:3}
@@ -153,7 +153,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
     </article>
     <article class="plate green">
       <h3 class="tile">Вы дарите — мы доставляем<br>и удваиваем ваш подарок!</h3>
-      <div class="txt h5"><p>Если вы выберете для детей книгу или настольную игру, мы добавим к ней вторую.</p><p>Так у детей будет ещё больше игр и книг, чтобы хорошо проводить время.</p></div>
+      <div class="txt h5"><p>Если вы выберете для детей книгу или настольную игру, мы добавим к ней вторую. Так у детей будет ещё больше игр и книг, чтобы хорошо проводить время.</p></div>
       <a class="btn btn-white btn-lg fill blue" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
     </article>
   </div>
