@@ -164,26 +164,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 /* фиксированный фон: fixed-слой внутри секции с clip-path */
 .how{position:relative;clip-path:inset(0);background:#cef1ff;color:#000}
 .how-bg{position:fixed;inset:0;background:#cef1ff url(assets/how.jpg) center/cover no-repeat;pointer-events:none}
-.how-in{position:relative;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:1665px}
+.how-in{position:relative;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:1973px}
 .how-in>*{position:absolute}
 .how .h2{left:var(--pad);top:160px;width:655px}
 .st{width:calc(555/1360*100% - var(--pad)*0);display:grid;gap:20px}
 .st .num{font-weight:600}
 .st .body{display:grid;gap:24px;color:var(--navy)}
-.s1{left:var(--pad);top:446px}.s2{left:calc(var(--pad) + (774/1360)*(100% - var(--pad)*2));top:703px}.s3{left:var(--pad);top:1059px}
+.s1{left:var(--pad);top:603px}.s2{left:calc(var(--pad) + (774/1360)*(100% - var(--pad)*2));top:860px}.s3{left:var(--pad);top:1216px}
 .s1 .body,.s3 .body{max-width:440px}.s2 .body{max-width:529px}
 .ln{fill:none;stroke:#000;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;height:auto;overflow:visible}
-.l1{left:calc(var(--pad) + (569/1360)*(100% - var(--pad)*2));top:460px;width:calc(162/1360*(100% - var(--pad)*2))}
-.l2{left:calc(var(--pad) + (158/1360)*(100% - var(--pad)*2));top:898px;width:calc(573/1360*(100% - var(--pad)*2))}
-.l3{left:calc(var(--pad) + (423/1360)*(100% - var(--pad)*2));top:1339px;width:calc(258/1360*(100% - var(--pad)*2))}
-.how .go{left:50%;top:1498px;transform:translateX(-50%)}
+.l1{left:calc(var(--pad) + (569/1360)*(100% - var(--pad)*2));top:617px;width:calc(162/1360*(100% - var(--pad)*2))}
+.l2{left:calc(var(--pad) + (158/1360)*(100% - var(--pad)*2));top:1055px;width:calc(573/1360*(100% - var(--pad)*2))}
+.l3{left:calc(var(--pad) + (423/1360)*(100% - var(--pad)*2));top:1496px;width:calc(258/1360*(100% - var(--pad)*2))}
+.how .go{left:50%;top:1655px;transform:translateX(-50%)}
 .how .go:hover{transform:translateX(-50%)}
 .fade{opacity:0;translate:0 32px;transition:opacity .7s ease,translate .7s ease}
+/* иллюстрации: вылетают по очереди */
+.dd{left:calc(var(--pad) + (var(--x) - 40)/1360*(100% - var(--pad)*2));top:calc(var(--y)*1px);width:calc(var(--w)/1360*(100% - var(--pad)*2));height:auto;pointer-events:none;opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.3);transition:opacity .45s ease var(--d,0s),transform .9s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
+.dd.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dd{transition:none}}
 .fade.in{opacity:1;translate:0 0}
 @media (max-width:1100px){
   .how-in{height:auto;padding-top:96px;padding-bottom:96px;display:grid;gap:56px}
   .how-in>*{position:static;width:auto!important;transform:none!important}
-  .how .h2{width:auto}.ln{display:none}.how .go{justify-self:start;left:auto;top:auto}
+  .how .h2{width:auto}.ln,.dd{display:none}.how .go{justify-self:start;left:auto;top:auto}
 }
 @media (max-width:760px){.how-in{padding-top:72px;padding-bottom:72px;gap:44px}.how .go{width:100%}}
 </style>
@@ -197,6 +201,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
     <svg class="ln l2" viewBox="0 0 573 153" aria-hidden="true"><path d="M572.235 0.500122C570.269 4.87171 553.176 32.6697 535.385 51.8757C517.595 71.0818 508.291 72.71 492.056 79.3896C475.821 86.0693 415.709 70.4938 402.161 60.8904C393.988 55.0968 388.537 38.1669 399.003 32.0325C401.984 30.2852 408.305 29.9182 412.728 30.3933C417.15 30.8684 422.927 33.8315 426.993 38.9974C431.06 44.1633 432.521 50.3156 432.186 57.5736C431.85 64.8316 428.977 67.7745 422.448 72.8981C415.918 78.0218 396.961 83.9144 385.309 87.0136C373.656 90.1128 348.023 89.1625 293.723 86.6634C239.422 84.1643 178.131 78.4804 133.249 75.2656C88.3664 72.0508 49.3528 76.1649 26.1855 95.0736C3.01833 113.982 1.03172 143.859 0.5 151.579" data-a=".40" data-b=".56"/></svg>
     <div class="st s3 fade" data-at=".56"><span class="num bm">03</span><h3 class="tile">Посмотрите,<br>в каких местах появились полки</h3><div class="body bm"><p>Мы распределим книги и игры между учреждениями и передадим их детям. Когда полки установят, пришлём вам фотоотчёт на почту.</p></div></div>
     <svg class="ln l3" viewBox="0 0 258 123" aria-hidden="true"><path d="M0.5 0.5C10.8594 13.7335 35.4156 19.5256 80.3594 23.7335C108.291 26.3486 141.864 28.7443 167.786 31.2755C203.219 34.7353 217.225 40.1619 225.045 44.0951C250.993 57.1473 260.482 94.8522 255.138 122.114" data-a=".66" data-b=".78"/></svg>
+    <img class="dd" src="assets/doodles/gift.svg" alt="" aria-hidden="true" style="--x:94;--y:447;--w:136;--fx:-80px;--fy:60px;--fr:-30deg;--d:0s">
+    <img class="dd" src="assets/doodles/burst-1.svg" alt="" aria-hidden="true" style="--x:195;--y:415;--w:100;--fx:60px;--fy:-60px;--fr:40deg;--d:0.15s">
+    <img class="dd" src="assets/doodles/book.svg" alt="" aria-hidden="true" style="--x:814;--y:719;--w:177;--fx:80px;--fy:60px;--fr:20deg;--d:0s">
+    <img class="dd" src="assets/doodles/heart-1.svg" alt="" aria-hidden="true" style="--x:960;--y:651;--w:47;--fx:-20px;--fy:60px;--fr:-30deg;--d:0.15s">
+    <img class="dd" src="assets/doodles/heart-2.svg" alt="" aria-hidden="true" style="--x:983;--y:696;--w:61;--fx:30px;--fy:70px;--fr:30deg;--d:0.3s">
+    <img class="dd" src="assets/doodles/star-c.svg" alt="" aria-hidden="true" style="--x:183;--y:990;--w:35;--fx:40px;--fy:-40px;--fr:90deg;--d:0s">
+    <img class="dd" src="assets/doodles/star-a.svg" alt="" aria-hidden="true" style="--x:152;--y:1044;--w:28;--fx:20px;--fy:-30px;--fr:-90deg;--d:0.12s">
+    <img class="dd" src="assets/doodles/star-b.svg" alt="" aria-hidden="true" style="--x:21;--y:1006;--w:32;--fx:-40px;--fy:-30px;--fr:90deg;--d:0.24s">
+    <img class="dd" src="assets/doodles/smile.svg" alt="" aria-hidden="true" style="--x:40;--y:1101;--w:143;--fx:-80px;--fy:40px;--fr:-20deg;--d:0.3s">
+    <img class="dd" src="assets/doodles/burst-l.svg" alt="" aria-hidden="true" style="--x:480;--y:1632;--w:65;--fx:-80px;--fy:0px;--fr:-30deg;--d:0.1s">
+    <img class="dd" src="assets/doodles/burst-r.svg" alt="" aria-hidden="true" style="--x:912;--y:1636;--w:66;--fx:80px;--fy:0px;--fr:30deg;--d:0.2s">
     <a class="btn btn-white btn-lg fill go fade" data-at=".76" href="https://prosv.ru/selection/dobraya-polka2482497">Сделать подарок</a>
   </div>
 </section>
@@ -526,11 +541,13 @@ function moveForm(){
 const howIn=document.getElementById('howIn');
 const paths=[...howIn.querySelectorAll('.ln path')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return {p,L,a:+p.dataset.a,b:+p.dataset.b};});
 const fades=[...howIn.querySelectorAll('.fade')];
+const doodles=[...howIn.querySelectorAll('.dd')];
 function moveHow(){
   const r=howIn.getBoundingClientRect(),vh=innerHeight;
   const prog=clamp((vh*0.75-r.top)/r.height);
   paths.forEach(({p,L,a,b})=>{const k=reduce?1:clamp((prog-a)/(b-a));p.style.strokeDashoffset=(L*(1-k)).toFixed(1);});
   fades.forEach(el=>{if(reduce||prog>=+el.dataset.at||innerWidth<=1100&&el.getBoundingClientRect().top<vh*0.85)el.classList.add('in');});
+  doodles.forEach(el=>{if(reduce||el.offsetTop+r.top<vh*0.82)el.classList.add('in');});
 }
 
 // FAQ
